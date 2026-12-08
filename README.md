@@ -18,6 +18,7 @@ Compared to his custom firmware, this firmware adds:
 - **Policy Based Routing** (select what goes through VPN and what not)
 - **AdBlock Fast** (ads and malware blocking at DNS level)
 - **Custom Attended Sysupgrade** (install custom firmware from GitHub)
+- **NordVPN Lite installer** (optional: nothing is downloaded until you run it)
 
 And also:
 - **REMOVED:** odhcp, upnp, iptables, avahi, samba, usb storage and probably more stuff I forgot to mention.
@@ -30,6 +31,16 @@ And also:
 
 Check the content of [`mt6000.config`](mt6000.config) for details.
 
+
+
+## About adding or updating single packages
+
+`apk update` wont work.
+For that, I would need to compile and host every possible package every time a new firmware was compiled (using a lot of time compiling packages that I don't use and brake GitHub limits for my free account).
+Instead, I just compile a new firmware with all the packages I need.
+
+If you want something that is not included in the firmware you can either search in [other people forks](https://github.com/cjom/GL-MT6000/forks) if someone have what you want or create a new fork and customize it to your needs.
+My suggestion is to create your own fork, you can then control exactly what you want included.
 
 
 ## About Custom Attended Sysupgrade
@@ -50,6 +61,22 @@ Using Luci's menu "System" --> "Attended Sysupgrade" it is now possible to selec
   
 Notes:
 - if you fork this repository, this will be adapted to look for upgrades in your repository by default.
+
+
+
+## About NordVPN Lite
+
+The firmware does not include NordVPN Lite itself, only the packages it needs and an installer. Nothing is downloaded until you run, from a SSH terminal:
+- `nordvpnlite-install --install` to install the latest release and enable a daily update check (at 04:38).
+- `nordvpnlite-install --check` to compare the installed and latest versions.
+- `nordvpnlite-install --uninstall` to remove it (the configuration and login are kept).
+
+After installing, log in with `nordvpnlite login <token>` or in Luci's menu "Services" --> "NordVPN Lite", then start it with `/etc/init.d/nordvpnlite start`. When an update is installed, a running NordVPN Lite is restarted.
+
+Notes:
+- The binary comes from the releases of [cjom/libtelio](https://github.com/cjom/libtelio/releases), a fork of NordSecurity's libtelio that adds a tunnel health check and an option to leave dnsmasq untouched. To use another fork, change `REPOSITORY` in [`nordvpnlite-install`](files/usr/sbin/nordvpnlite-install).
+- The installed files survive firmware upgrades.
+- The text output of the installer will show both in terminal and system logs.
 
 
 
