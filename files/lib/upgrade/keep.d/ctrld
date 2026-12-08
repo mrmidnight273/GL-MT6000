@@ -1,0 +1,8 @@
+# ctrld (Control D) is installed by hand, not shipped in the image, so its files live on
+# the overlay. Keep them across sysupgrade so DNS keeps working straight after an upgrade.
+# /etc/config/dhcp (dnsmasq settings) is already kept by default.
+/usr/sbin/ctrld
+/usr/bin/ctrld
+/etc/controld/
+/etc/init.d/ctrld
+/etc/rc.d/*ctrld
