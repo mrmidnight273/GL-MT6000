@@ -68,10 +68,11 @@ jobs:
           # run again because sometimes it misses some dependencies
           ./scripts/feeds install -a
 
-      - name: Clone Custom Argon Theme
+      - name: Clone Custom Themes
         run: |
           git clone -b master --depth 1 https://github.com/mrmidnight273/luci-theme-argon.git package/luci-theme-argon
           git clone -b master --depth 1 https://github.com/mrmidnight273/luci-app-argon-config.git package/luci-app-argon-config
+          git clone --depth 1 https://github.com/mrmidnight273/luci-theme-zora.git package/luci-theme-zora
 
       - name: Setup configuration and custom files
         run: |
